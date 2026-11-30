@@ -336,11 +336,16 @@ export default function Home() {
       <section className="founders" id="ueber-uns">
         <div className="founders__inner">
           <div className="founders__media reveal reveal--left">
-            <div className="founders__photo">
-              <img src="/assets/img/founders.webp" alt={t('founders.photoAlt')} width="1500" height="1000" loading="lazy" />
-              <div className="founders__photo-label">
-                <span>{t('founders.photoLabel')}</span>
-              </div>
+            <div className="founders__people">
+              {FOUNDER_PORTRAITS.map(({ key, src, height }) => (
+                <figure className="founders__person" key={key}>
+                  <img src={src} alt={t(`founders.people.${key}.alt`)} width="800" height={height} loading="lazy" decoding="async" />
+                  <figcaption>
+                    <span className="founders__person-name">{t(`founders.people.${key}.name`)}</span>
+                    <span className="founders__person-role">{t(`founders.people.${key}.role`)}</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
             <Link className="btn btn--appointment btn--shimmer founders__appointment" to="/kontakt">
               {t('finalCta.appointment')} <span className="arrow">&gt;</span>
@@ -358,17 +363,6 @@ export default function Home() {
             <div className="founders__sig">
               <span className="founders__sig-name">{t('founders.sigName')}</span>
               <span className="founders__sig-role">{t('founders.sigRole')}</span>
-            </div>
-            <div className="founders__people">
-              {FOUNDER_PORTRAITS.map(({ key, src, height }) => (
-                <figure className="founders__person" key={key}>
-                  <img src={src} alt={t(`founders.people.${key}.alt`)} width="800" height={height} loading="lazy" decoding="async" />
-                  <figcaption>
-                    <span className="founders__person-name">{t(`founders.people.${key}.name`)}</span>
-                    <span className="founders__person-role">{t(`founders.people.${key}.role`)}</span>
-                  </figcaption>
-                </figure>
-              ))}
             </div>
             <HomeAboutVideo />
           </div>
