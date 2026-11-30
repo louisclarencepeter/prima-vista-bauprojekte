@@ -483,7 +483,7 @@
   .founders__people { gap: 12px; }
   .founders__person figcaption { flex-direction: column; gap: 4px; }
   .founders__person-name { font-size: 17px; }
-  .founders-video { margin-top: 32px; }
+  .founders-video { margin-top: 0; }
   .founders-video__notice { font-size: 12px; }
 
   .heating__head { margin-bottom: 40px; }

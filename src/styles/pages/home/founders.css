@@ -65,8 +65,8 @@
   color: var(--pv-text-on-dark-muted);
 }
 .founders-video {
-  width: min(100%, 560px);
-  margin-top: 40px;
+  width: 100%;
+  margin-top: 8px;
 }
 .founders-video__notice {
   margin: 0 0 14px;
