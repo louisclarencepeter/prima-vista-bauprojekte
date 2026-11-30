@@ -347,6 +347,7 @@ export default function Home() {
                 </figure>
               ))}
             </div>
+            <HomeAboutVideo />
             <Link className="btn btn--appointment btn--shimmer founders__appointment" to="/kontakt">
               {t('finalCta.appointment')} <span className="arrow">&gt;</span>
             </Link>
@@ -364,7 +365,6 @@ export default function Home() {
               <span className="founders__sig-name">{t('founders.sigName')}</span>
               <span className="founders__sig-role">{t('founders.sigRole')}</span>
             </div>
-            <HomeAboutVideo />
           </div>
         </div>
       </section>
