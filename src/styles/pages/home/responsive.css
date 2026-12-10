@@ -474,22 +474,16 @@
   .proj__cap .yr { font-size: 10px; letter-spacing: 0.14em; }
 
   .founders__inner { gap: 40px; }
-  .founders__photo { aspect-ratio: 4 / 4.7; }
-  .founders__photo-label {
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    line-height: 1.4;
-  }
   .founders__body h2 { margin: 20px 0 24px; }
   .founders__sig {
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
   }
-  .founders-video { margin-top: 32px; }
+  .founders__people { gap: 12px; }
+  .founders__person figcaption { flex-direction: column; gap: 4px; }
+  .founders__person-name { font-size: 17px; }
+  .founders-video { margin-top: 0; }
   .founders-video__notice { font-size: 12px; }
 
   .heating__head { margin-bottom: 40px; }

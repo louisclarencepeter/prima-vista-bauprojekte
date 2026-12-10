@@ -18,6 +18,10 @@ import '../styles/pages/home.css';
 // Inline-markup map for stylized headings (line breaks + emphasis).
 const RICH = { em: <em />, br: <br /> } as const;
 const PROMISE_STEP_KEYS = ['1', '2', '3', '4', '5', '6'] as const;
+const FOUNDER_PORTRAITS = [
+  { key: 'monica', src: '/assets/img/founder-monica.webp', height: 600 },
+  { key: 'daniel', src: '/assets/img/founder-daniel.webp', height: 595 },
+] as const;
 
 export default function Home() {
   const { t } = useTranslation(['home', 'common']);
@@ -332,12 +336,18 @@ export default function Home() {
       <section className="founders" id="ueber-uns">
         <div className="founders__inner">
           <div className="founders__media reveal reveal--left">
-            <div className="founders__photo">
-              <img src="/assets/img/founders.webp" alt={t('founders.photoAlt')} width="1500" height="1000" loading="lazy" />
-              <div className="founders__photo-label">
-                <span>{t('founders.photoLabel')}</span>
-              </div>
+            <div className="founders__people">
+              {FOUNDER_PORTRAITS.map(({ key, src, height }) => (
+                <figure className="founders__person" key={key}>
+                  <img src={src} alt={t(`founders.people.${key}.alt`)} width="800" height={height} loading="lazy" decoding="async" />
+                  <figcaption>
+                    <span className="founders__person-name">{t(`founders.people.${key}.name`)}</span>
+                    <span className="founders__person-role">{t(`founders.people.${key}.role`)}</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
+            <HomeAboutVideo />
             <Link className="btn btn--appointment btn--shimmer founders__appointment" to="/kontakt">
               {t('finalCta.appointment')} <span className="arrow">&gt;</span>
             </Link>
@@ -355,7 +365,6 @@ export default function Home() {
               <span className="founders__sig-name">{t('founders.sigName')}</span>
               <span className="founders__sig-role">{t('founders.sigRole')}</span>
             </div>
-            <HomeAboutVideo />
           </div>
         </div>
       </section>
