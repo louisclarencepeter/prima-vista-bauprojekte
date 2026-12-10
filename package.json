@@ -64,6 +64,8 @@
         "workbox-window": "^7.4.1"
     },
     "overrides": {
+        "@mapbox/node-pre-gyp": { "tar": "8.1.7" },
+        "@netlify/edge-bundler": { "tar": "8.1.7" },
         "esbuild": "^0.28.1",
         "@opentelemetry/core": "^2.8.0",
         "@opentelemetry/resources": "^2.8.0",
